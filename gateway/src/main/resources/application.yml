@@ -1,4 +1,4 @@
-server:
+﻿server:
   port: 8080
 
 spring:
@@ -6,12 +6,22 @@ spring:
     name: gateway
   cloud:
     gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
       routes:
         - id: login_route
           uri: http://localhost:8081
           predicates:
             - Path=/login/**
+          filters:
+            - StripPrefix=1
         - id: service_route
           uri: http://localhost:8082
           predicates:
             - Path=/service/**
+          filters:
+            - StripPrefix=1

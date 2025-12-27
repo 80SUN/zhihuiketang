@@ -26,7 +26,7 @@ public class JwtHelper {
     }
 
     public static Long getUserId(String token) {
-        if (StringUtils.isEmpty(token))
+        if (!StringUtils.hasText(token))
             return null;
         try {
             Claims claims = Jwts.parser().setSigningKey(tokenSignKey).parseClaimsJws(token).getBody();
@@ -39,7 +39,7 @@ public class JwtHelper {
     }
 
     public static Integer getUserType(String token) {
-        if (StringUtils.isEmpty(token))
+        if (!StringUtils.hasText(token))
             return null;
         try {
             Claims claims = Jwts.parser().setSigningKey(tokenSignKey).parseClaimsJws(token).getBody();
@@ -51,7 +51,7 @@ public class JwtHelper {
     }
 
     public static String getUserName(String token) {
-        if (StringUtils.isEmpty(token))
+        if (!StringUtils.hasText(token))
             return "";
         try {
             Claims claims = Jwts.parser().setSigningKey(tokenSignKey).parseClaimsJws(token).getBody();
