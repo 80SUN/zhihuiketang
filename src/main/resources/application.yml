@@ -1,5 +1,0 @@
-spring:
-  application:
-   name: zhkt
-server:
-  port: 8080

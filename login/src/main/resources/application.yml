@@ -1,5 +1,6 @@
+server:
+  port: 8081
+
 spring:
   application:
     name: login
-server:
-  port: 8081
